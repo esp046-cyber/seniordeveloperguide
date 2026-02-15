@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Software Developer Responsibilities - Beginner's Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-accent: #d63447;
+            --secondary-accent: #e63946;
+            --bg-light: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --border-color: #e1e8ed;
+            --hardest: #c53030;
+            --hard: #c05621;
+            --challenging: #b45309;
+            --gradient-start: #5a67d8;
+            --gradient-end: #6b46c1;
+        }
+        
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-dark: #f8f9fa;
+            --primary-accent: #ff6b8a;
+            --secondary-accent: #ff758f;
+            --bg-light: #2d3748;
+            --bg-card: #1a202c;
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --border-color: #4a5568;
+            --hardest: #fc8181;
+            --hard: #f6ad55;
+            --challenging: #f6e05e;
+        }
+        
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        }
+        
+        body.dark-mode header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+        
+        body {
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Global Progress Bar */
+        #globalProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0,0,0,0.1);
+            z-index: 9999;
+        }
+        
+        body.dark-mode #globalProgressBar {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        #globalProgressFill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Control Panel */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9998;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 300px;
+        }
+        
+        .control-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .control-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Dark Mode Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: #ccc;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .toggle-switch.active {
+            background: #667eea;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+        
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Quiz Section */
+        .quiz-section {
+            background: var(--bg-card);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2em;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .quiz-question {
+            background: var(--bg-light);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-accent);
+        }
+        
+        .quiz-question h3 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary-accent);
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #d1fae5;
+            border-color: #059669;
+            color: #065f46;
+        }
+        
+        .quiz-option.incorrect {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
+        }
+        
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        
+        .quiz-feedback {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .quiz-feedback.show {
+            display: block;
+        }
+        
+        .quiz-feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .quiz-feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .quiz-score {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 1.3em;
+            display: none;
+        }
+        
+        .quiz-score.show {
+            display: block;
+        }
+        
+        /* Developer Mode */
+        .dev-note {
+            display: none;
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: #78350f;
+        }
+        
+        body.dark-mode .dev-note {
+            background: #451a03;
+            color: #fef3c7;
+        }
+        
+        body.developer-mode .dev-note {
+            display: block;
+        }
+        
+        .difficulty-detail {
+            display: none;
+            font-size: 0.85em;
+            margin-left: 5px;
+        }
+        
+        body.developer-mode .difficulty-detail {
+            display: inline;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .control-panel,
+            .toggle-switch,
+            .control-btn,
+            #globalProgressBar,
+            .quiz-section,
+            .collapse-icon,
+            .checkbox,
+            footer {
+                display: none !important;
+            }
+            
+            .collapsible-content {
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            
+            .collapsible-section {
+                page-break-inside: avoid;
+            }
+            
+            body {
+                background: white !important;
+            }
+            
+            .section-card,
+            .progress-checklist,
+            .roadmap {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .control-panel {
+                top: 10px;
+                right: 10px;
+                max-width: 200px;
+            }
+            
+            .control-btn {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #16213e 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .intro-section {
+            background: var(--bg-card);
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary-accent);
+        }
+        
+        .intro-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        
+        .intro-section p {
+            font-size: 1.1em;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        .difficulty-legend {
+            background: var(--bg-card);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        
+        .difficulty-legend h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+        
+        .difficulty-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: white;
+        }
+        
+        .difficulty-badge.hardest {
+            background: linear-gradient(135deg, #c53030 0%, #991b1b 100%);
+            box-shadow: 0 4px 15px rgba(197, 48, 48, 0.4);
+        }
+        
+        .difficulty-badge.hard {
+            background: linear-gradient(135deg, #c05621 0%, #92400e 100%);
+            box-shadow: 0 4px 15px rgba(192, 86, 33, 0.4);
+        }
+        
+        .difficulty-badge.challenging {
+            background: linear-gradient(135deg, #b45309 0%, #78350f 100%);
+            box-shadow: 0 4px 15px rgba(180, 83, 9, 0.4);
+        }
+        
+        .section-card {
+            background: var(--bg-card);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--hardest), var(--secondary-accent));
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .section-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #fef3c7;
+            font-family: 'Crimson Pro', serif;
+            line-height: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        
+        .section-title {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .analogy-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-accent);
+            margin: 25px 0;
+        }
+        
+        .analogy-box h4 {
+            color: #c53030;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .analogy-box p {
+            color: #1a1a2e;
+            line-height: 1.8;
+        }
+        
+        .technical-explanation {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 2px solid var(--border-color);
+        }
+        
+        .technical-explanation h4 {
+            color: var(--primary-dark);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .technical-explanation p,
+        .technical-explanation li {
+            color: var(--text-primary);
+        }
+        
+        .why-difficult {
+            background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid var(--hard);
+        }
+        
+        .why-difficult h4 {
+            color: #92400e;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+        
+        .why-difficult ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .why-difficult li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: #1a1a2e;
+        }
+        
+        .why-difficult li::before {
+            content: '⚠';
+            position: absolute;
+            left: 0;
+            color: #92400e;
+            font-size: 1.2em;
+        }
+        
+        .takeaway-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #1e40af;
+        }
+        
+        .takeaway-box h4 {
+            color: #1e3a8a;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .takeaway-box p {
+            color: #1a1a2e;
+            line-height: 1.8;
+        }
+        
+        .example-scenario {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 2px solid #1e40af;
+        }
+        
+        .example-scenario h4 {
+            color: #1e3a8a;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .example-scenario .scenario-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .example-scenario .scenario-content p {
+            color: #1a1a2e;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-table thead {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #16213e 100%);
+            color: white;
+        }
+        
+        .comparison-table th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--bg-light);
+        }
+        
+        .roadmap {
+            background: var(--bg-card);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .roadmap h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2em;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .roadmap-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .roadmap-steps::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 20px;
+            bottom: 20px;
+            width: 3px;
+            background: linear-gradient(180deg, #4c51bf, #5a3e85);
+        }
+        
+        .roadmap-step {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .roadmap-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #4c51bf;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .roadmap-step h4 {
+            color: var(--primary-dark);
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .roadmap-step p {
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        
+        .visual-diagram {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .diagram-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5em;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .diagram-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .diagram-box {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .diagram-box:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-accent);
+        }
+        
+        .diagram-box h5 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .diagram-box p {
+            color: var(--text-secondary);
+        }
+        
+        .diagram-arrow {
+            font-size: 2em;
+            color: var(--primary-accent);
+        }
+        
+        /* Interactive Collapsible Sections */
+        .collapsible-section {
+            margin: 40px 0;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .collapsible-header {
+            padding: 30px 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #16213e 100%);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .collapsible-header:hover {
+            background: linear-gradient(135deg, #16213e 0%, var(--primary-dark) 100%);
+        }
+        
+        .collapsible-header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .collapsible-header .section-title h2 {
+            color: white;
+        }
+        
+        .collapse-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .collapsible-section.active .collapse-icon {
+            transform: rotate(180deg);
+        }
+        
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .collapsible-section.active .collapsible-content {
+            max-height: 10000px;
+        }
+        
+        .collapsible-inner {
+            padding: 40px;
+        }
+        
+        /* Animated Diagrams */
+        .animated-diagram {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .scaling-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .server-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .arrow-animated {
+            font-size: 2em;
+            color: var(--primary-accent);
+            animation: slideRight 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(0); opacity: 0.5; }
+            50% { transform: translateX(10px); opacity: 1; }
+        }
+        
+        .deployment-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .flow-step {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 100px;
+            border: 2px solid var(--border-color);
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+        
+        .flow-step:nth-child(1) { animation-delay: 0.1s; }
+        .flow-step:nth-child(2) { animation-delay: 0.3s; }
+        .flow-step:nth-child(3) { animation-delay: 0.5s; }
+        .flow-step:nth-child(4) { animation-delay: 0.7s; }
+        .flow-step:nth-child(5) { animation-delay: 0.9s; }
+        .flow-step:nth-child(6) { animation-delay: 1.1s; }
+        .flow-step:nth-child(7) { animation-delay: 1.3s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .flow-step-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .flow-step h5 {
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .flow-step p {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+        
+        .flow-arrow {
+            font-size: 1.5em;
+            color: var(--primary-accent);
+        }
+        
+        /* Progress Checklist */
+        .progress-checklist {
+            background: var(--bg-card);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .progress-checklist h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2em;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .skill-category {
+            margin: 30px 0;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-accent);
+        }
+        
+        .skill-category h3 {
+            font-size: 1.5em;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checklist-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .checklist-item.completed {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-left: 4px solid #059669;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 2px solid #6b7280;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checklist-item.completed .checkbox {
+            background: #059669;
+            border-color: #059669;
+        }
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .checklist-item.completed .checkbox::after {
+            opacity: 1;
+        }
+        
+        .checklist-text {
+            flex: 1;
+        }
+        
+        .checklist-text strong {
+            color: var(--primary-dark);
+        }
+        
+        .checklist-text p {
+            color: var(--text-secondary);
+        }
+        
+        .encouragement-message {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 3px solid #d97706;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #78350f;
+            animation: slideIn 0.3s ease;
+            display: none;
+        }
+        
+        .checklist-item.completed .encouragement-message {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .progress-stats {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #4c51bf 0%, #5a3e85 100%);
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+        }
+        
+        .progress-stats h4 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar-container {
+            background: rgba(255,255,255,0.25);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+        
+        .collapsible-header:focus {
+            outline: 3px solid #4c51bf;
+            outline-offset: 2px;
+        }
+        
+        .checklist-item:focus {
+            outline: 3px solid #4c51bf;
+            outline-offset: 2px;
+        }
+        
+        .checkbox:focus {
+            outline: 3px solid #4c51bf;
+            outline-offset: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .section-number {
+                font-size: 2em;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5em;
+            }
+            
+            .comparison-table {
+                font-size: 0.9em;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px;
+            }
+            
+            .roadmap-steps {
+                padding-left: 30px;
+            }
+            
+            .diagram-content {
+                flex-direction: column;
+            }
+            
+            .diagram-arrow {
+                transform: rotate(90deg);
+            }
+            
+            .collapsible-header {
+                padding: 20px;
+            }
+            
+            .collapsible-inner {
+                padding: 20px;
+            }
+            
+            .deployment-flow {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Progress Bar -->
+    <div id="globalProgressBar">
+        <div id="globalProgressFill"></div>
+    </div>
+    
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <button class="control-btn" id="darkModeBtn" title="Toggle Dark Mode">
+            🌙 Dark Mode
+        </button>
+        <button class="control-btn" id="expandAllBtn" title="Expand/Collapse All Sections">
+            📖 Expand All
+        </button>
+        <button class="control-btn" id="printBtn" title="Print-Friendly View">
+            🖨️ Print
+        </button>
+        <button class="control-btn" id="devModeBtn" title="Toggle Developer Mode">
+            💻 Dev Mode
+        </button>
+    </div>
+    
+    <header>
+        <div class="container">
+            <h1>🚀 Senior Software Developer Responsibilities</h1>
+            <p>A Complete Beginner's Guide to Understanding Advanced Engineering Leadership</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>Welcome, Future Senior Developer! 👋</h2>
+            <p>
+                This guide breaks down the most challenging responsibilities of senior software developers into simple, 
+                easy-to-understand concepts. We'll go from the <strong>HARDEST</strong> to the <strong>EASIEST</strong>, 
+                so you can understand what it truly takes to reach this level.
+            </p>
+            <p style="margin-top: 15px;">
+                Think of this as your roadmap: you'll learn not just <em>what</em> senior developers do, 
+                but <em>why</em> it's difficult and <em>how</em> you can work toward mastering these skills.
+            </p>
+        </div>
+
+        <div class="difficulty-legend">
+            <h3>📊 Difficulty Levels Explained</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="difficulty-badge hardest">🔴 HARDEST</span>
+                    <span>Requires years of experience</span>
+                </div>
+                <div class="legend-item">
+                    <span class="difficulty-badge hard">🟠 VERY HARD</span>
+                    <span>Deep technical + business knowledge</span>
+                </div>
+                <div class="legend-item">
+                    <span class="difficulty-badge challenging">🟡 CHALLENGING</span>
+                    <span>Mix of technical and soft skills</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: HARDEST - COLLAPSIBLE -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleSection(this)" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' '){toggleSection(this);event.preventDefault();}" role="button" aria-expanded="false">
+                <div class="collapsible-header-content">
+                    <span class="section-number">1</span>
+                    <div class="section-title">
+                        <h2>Architecting Scalable, Secure, Maintainable Systems</h2>
+                        <span class="difficulty-badge hardest">🔴 HARDEST</span>
+                    </div>
+                </div>
+                <span class="collapse-icon">▼</span>
+            </div>
+            
+            <div class="collapsible-content">
+                <div class="collapsible-inner">
+                    <div class="analogy-box">
+                        <h4>🏗️ Simple Analogy: Building a City</h4>
+                        <p>
+                            Imagine you're not just building a house—you're planning an entire city that will grow from 
+                            1,000 people to 1 million people over 10 years. You need to decide where roads go, how the 
+                            water system works, where hospitals and schools will be, and how to handle traffic. If you 
+                            make mistakes now, fixing them later will cost millions and disrupt everyone's lives. 
+                            That's what system architecture is like.
+                        </p>
+                    </div>
+
+                    <div class="animated-diagram">
+                        <div class="diagram-title">🚀 How Systems Scale: From Small to Massive</div>
+                        <div class="scaling-diagram">
+                            <div>
+                                <div class="server-box">🖥️</div>
+                                <p style="text-align: center; margin-top: 10px; font-weight: 600;">1 Server<br>100 Users</p>
+                            </div>
+                            <div class="arrow-animated">→</div>
+                            <div>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                                    <div class="server-box" style="animation-delay: 0.2s;">🖥️</div>
+                                    <div class="server-box" style="animation-delay: 0.4s;">🖥️</div>
+                                    <div class="server-box" style="animation-delay: 0.6s;">🖥️</div>
+                                    <div class="server-box" style="animation-delay: 0.8s;">🖥️</div>
+                                </div>
+                                <p style="text-align: center; margin-top: 10px; font-weight: 600;">4 Servers<br>10,000 Users</p>
+                            </div>
+                            <div class="arrow-animated" style="animation-delay: 0.3s;">→</div>
+                            <div>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.1s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.2s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.3s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.4s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.5s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.6s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.7s;">🖥️</div>
+                                    <div class="server-box" style="width: 60px; height: 60px; font-size: 1.5em; animation-delay: 0.8s;">🖥️</div>
+                                </div>
+                                <p style="text-align: center; margin-top: 10px; font-weight: 600;">Many Servers<br>1,000,000+ Users</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 20px; color: var(--text-secondary); font-style: italic;">
+                            Senior architects design systems that can grow smoothly from startup to enterprise scale
+                        </p>
+                    </div>
+
+                    <div class="technical-explanation">
+                        <h4>💻 What This Actually Means</h4>
+                        <p>
+                            <strong>System Architecture</strong> is designing how your entire software system works before 
+                            you write code. This includes:
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li><strong>Scalability:</strong> Will your app handle 100 users? 100,000? 10 million?</li>
+                            <li><strong>Security:</strong> How do you protect user data from hackers?</li>
+                            <li><strong>Maintainability:</strong> Can other developers easily understand and change your code in 5 years?</li>
+                            <li><strong>Performance:</strong> Will pages load in 1 second or 10 seconds?</li>
+                            <li><strong>Cost:</strong> Will server costs be $100/month or $100,000/month?</li>
+                        </ul>
+                        <p style="margin-top: 15px;">
+                            You must make decisions about databases (SQL vs NoSQL), server architecture (monolith vs microservices), 
+                            caching strategies, API design, data flow, security layers, and how everything connects.
+                        </p>
+                    </div>
+
+                    <div class="why-difficult">
+                        <h4>⚠️ Why This Is The HARDEST Responsibility</h4>
+                        <ul>
+                            <li><strong>No Room for Mistakes:</strong> Bad architectural decisions affect the entire company. Fixing them costs millions and takes years.</li>
+                            <li><strong>Balancing Trade-offs:</strong> Every decision has pros and cons. Want speed? You might sacrifice cost. Want security? You might sacrifice user experience.</li>
+                            <li><strong>Predicting the Future:</strong> You must design for problems that don't exist yet. What if your app goes viral? What if regulations change?</li>
+                            <li><strong>Deep Technical Knowledge:</strong> You need expertise in databases, networking, cloud infrastructure, security, performance optimization, and more.</li>
+                            <li><strong>Business Impact:</strong> Your decisions directly affect revenue, user satisfaction, and company survival.</li>
+                            <li><strong>Long-term Thinking:</strong> Junior developers think in days/weeks. Senior architects think in years.</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-diagram">
+                        <div class="diagram-title">System Architecture Decision Flow</div>
+                        <div class="diagram-content">
+                            <div class="diagram-box">
+                                <h5>Requirements</h5>
+                                <p>Users, features, scale</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Design Choices</h5>
+                                <p>Database, servers, APIs</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Trade-offs</h5>
+                                <p>Speed vs cost vs security</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Long-term Impact</h5>
+                                <p>Scalability, maintenance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="takeaway-box">
+                        <h4>💡 Beginner Takeaway</h4>
+                        <p>
+                            Right now, focus on: <strong>Understanding WHY decisions are made, not just HOW to code.</strong> 
+                            When you see a system design, ask: Why did they choose PostgreSQL instead of MongoDB? Why microservices instead of monolith? 
+                            Read architecture blogs, study real system designs (Netflix, Uber, Instagram), and learn about design patterns.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <strong>Practice:</strong> Try designing a simple app on paper before coding. Think about: Where does data live? 
+                            How do users log in? What happens if 1000 people use it at once?
+                        </p>
+                    </div>
+
+                    <div class="example-scenario">
+                        <h4>📖 Real Example Scenario</h4>
+                        <div class="scenario-content">
+                            <p><strong>Problem:</strong> Your startup is building a social media app. You expect 10,000 users in year 1, but could hit 10 million if you go viral.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Junior Developer Approach:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "Let's use Firebase! It's easy." (Might work for 10,000 users, but Firebase costs skyrocket at 10 million users—could cost $500,000/month!)
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Senior Architect Approach:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "Let's start with a PostgreSQL database on AWS with auto-scaling enabled. We'll add Redis caching for frequently accessed data. 
+                                We'll use CDN for images. This costs $500/month now, scales to $10,000/month at 10 million users, and gives us full control."
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>The Difference:</strong> The senior saved the company $490,000/month by thinking ahead.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: VERY HARD - COLLAPSIBLE -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleSection(this)" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' '){toggleSection(this);event.preventDefault();}" role="button" aria-expanded="false">
+                <div class="collapsible-header-content">
+                    <span class="section-number">2</span>
+                    <div class="section-title">
+                        <h2>Evaluating System Risks, Performance & Operational Practicality</h2>
+                        <span class="difficulty-badge hard">🟠 VERY HARD</span>
+                    </div>
+                </div>
+                <span class="collapse-icon">▼</span>
+            </div>
+            
+            <div class="collapsible-content">
+                <div class="collapsible-inner">
+                    <div class="analogy-box">
+                        <h4>🚗 Simple Analogy: Being a Race Car Engineer</h4>
+                        <p>
+                            Imagine you designed a race car. Now you must predict: Will it overheat in hot weather? 
+                            Will the tires last the whole race? What if it crashes—is the driver safe? What if it rains? 
+                            You need to test everything, predict failures before they happen, and have backup plans. 
+                            You're not just building—you're ensuring it works perfectly in the real world under stress.
+                        </p>
+                    </div>
+
+                    <div class="technical-explanation">
+                        <h4>💻 What This Actually Means</h4>
+                        <p>
+                            This responsibility is about <strong>risk management</strong> and <strong>operational thinking</strong>:
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li><strong>Performance:</strong> Will the system be fast enough? What's the response time under heavy load?</li>
+                            <li><strong>Risk Assessment:</strong> What can go wrong? Database crashes? API rate limits? Security breaches?</li>
+                            <li><strong>Monitoring:</strong> How do you know if something's failing? Do you have alerts?</li>
+                            <li><strong>Scalability Testing:</strong> What happens at 10x traffic? 100x? Can the system handle it?</li>
+                            <li><strong>Disaster Recovery:</strong> If the server crashes, how quickly can you recover? Do you have backups?</li>
+                            <li><strong>Operational Costs:</strong> Is this solution practical to run? Can the team maintain it?</li>
+                        </ul>
+                    </div>
+
+                    <div class="why-difficult">
+                        <h4>⚠️ Why This Is VERY HARD</h4>
+                        <ul>
+                            <li><strong>Predicting the Unknown:</strong> You must imagine problems that haven't happened yet.</li>
+                            <li><strong>Dual Expertise:</strong> You need to think like a developer AND a DevOps engineer.</li>
+                            <li><strong>Business Continuity:</strong> If you miss a critical risk, the entire business could go down.</li>
+                            <li><strong>Performance Optimization:</strong> Requires deep knowledge of algorithms, databases, caching, and infrastructure.</li>
+                            <li><strong>Balancing Speed vs Safety:</strong> Moving fast might introduce bugs. Moving slow might miss opportunities.</li>
+                            <li><strong>Reading Metrics:</strong> You must understand server logs, error rates, latency charts, and know when something's wrong.</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-diagram">
+                        <div class="diagram-title">Risk Evaluation Framework</div>
+                        <div class="diagram-content">
+                            <div class="diagram-box">
+                                <h5>Identify Risks</h5>
+                                <p>What can fail?</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Assess Impact</h5>
+                                <p>How bad is it?</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Mitigate</h5>
+                                <p>Prevent or prepare</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Monitor</h5>
+                                <p>Track & alert</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="takeaway-box">
+                        <h4>💡 Beginner Takeaway</h4>
+                        <p>
+                            Start by: <strong>Thinking "What if?" constantly.</strong> When you write code, ask: 
+                            What if 1000 people submit this form at once? What if the API is down? What if the user enters invalid data?
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <strong>Learn:</strong> Error handling, logging, monitoring tools (Sentry, DataDog), load testing, 
+                            and basic DevOps concepts. Practice reading error logs and understanding what they mean.
+                        </p>
+                    </div>
+
+                    <div class="example-scenario">
+                        <h4>📖 Real Example Scenario</h4>
+                        <div class="scenario-content">
+                            <p><strong>Situation:</strong> Your e-commerce site is launching a Black Friday sale. You expect 50,000 concurrent users.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Junior Developer:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "Our site works fine with 500 users in testing. We're good to go!"
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Senior Developer:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "Let's load test with 100,000 users. I found that our database crashes at 30,000 concurrent connections. 
+                                We need to: (1) Add connection pooling, (2) Set up database read replicas, (3) Implement queue system for checkout, 
+                                (4) Add Redis caching for product pages, (5) Set up auto-scaling, (6) Have a rollback plan if things fail."
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Result:</strong> Site stayed up during sale. The junior approach would have crashed the site, losing millions in revenue.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: HARD - COLLAPSIBLE -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleSection(this)" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' '){toggleSection(this);event.preventDefault();}" role="button" aria-expanded="false">
+                <div class="collapsible-header-content">
+                    <span class="section-number">3</span>
+                    <div class="section-title">
+                        <h2>Managing Deployments, Servers, Hosting & Technical Metrics</h2>
+                        <span class="difficulty-badge challenging">🟡 CHALLENGING</span>
+                    </div>
+                </div>
+                <span class="collapse-icon">▼</span>
+            </div>
+            
+            <div class="collapsible-content">
+                <div class="collapsible-inner">
+                    <div class="analogy-box">
+                        <h4>🚀 Simple Analogy: Launching a Rocket</h4>
+                        <p>
+                            You built a rocket (your code). Now you need to launch it safely. You must check fuel levels, 
+                            weather conditions, trajectory, backup systems, and ground control communications. Once launched, 
+                            you monitor it constantly. If something goes wrong mid-flight, you need to fix it or safely abort. 
+                            That's what deployment and server management is like.
+                        </p>
+                    </div>
+
+                    <div class="animated-diagram">
+                        <div class="diagram-title">🔄 Complete Deployment Flow: Developer → Production → Users</div>
+                        <div class="deployment-flow">
+                            <div class="flow-step">
+                                <div class="flow-step-icon">👨‍💻</div>
+                                <h5>Developer</h5>
+                                <p>Write Code</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">📝</div>
+                                <h5>Git Commit</h5>
+                                <p>Save Changes</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">✅</div>
+                                <h5>CI Tests</h5>
+                                <p>Auto Check</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">📦</div>
+                                <h5>Build</h5>
+                                <p>Package App</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">🖥️</div>
+                                <h5>Deploy</h5>
+                                <p>Upload Server</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">👥</div>
+                                <h5>Users</h5>
+                                <p>Access App</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">
+                                <div class="flow-step-icon">📊</div>
+                                <h5>Monitor</h5>
+                                <p>Track Health</p>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 20px; color: var(--text-secondary); font-style: italic;">
+                            Senior developers automate and monitor every step of this process
+                        </p>
+                    </div>
+
+                    <div class="technical-explanation">
+                        <h4>💻 What This Actually Means</h4>
+                        <p>
+                            This is about <strong>getting code from your computer to production</strong> and <strong>keeping it running</strong>:
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li><strong>Deployment:</strong> Moving code from development → staging → production safely.</li>
+                            <li><strong>CI/CD Pipelines:</strong> Automated testing and deployment (GitHub Actions, Jenkins, GitLab CI).</li>
+                            <li><strong>Server Management:</strong> Configuring Linux servers, managing environments (dev, staging, prod).</li>
+                            <li><strong>Hosting Platforms:</strong> AWS, Google Cloud, Azure, Vercel, Netlify—choosing and managing them.</li>
+                            <li><strong>Monitoring:</strong> Tracking uptime, errors, performance (Grafana, Prometheus, CloudWatch).</li>
+                            <li><strong>Rollback Plans:</strong> If deployment breaks production, how do you revert quickly?</li>
+                            <li><strong>Zero-Downtime Deployments:</strong> Updating the system without taking it offline.</li>
+                        </ul>
+                    </div>
+
+                    <div class="why-difficult">
+                        <h4>⚠️ Why This Is CHALLENGING</h4>
+                        <ul>
+                            <li><strong>DevOps Knowledge Required:</strong> You need to understand infrastructure, not just code.</li>
+                            <li><strong>Configuration Complexity:</strong> One wrong setting can crash the entire site.</li>
+                            <li><strong>Pressure Situations:</strong> Deployments often happen during stressful times (urgent fixes, major releases).</li>
+                            <li><strong>Multiple Environments:</strong> Managing dev, staging, and production environments correctly.</li>
+                            <li><strong>Security Concerns:</strong> Server misconfigurations are a common source of security breaches.</li>
+                            <li><strong>Cost Management:</strong> Cloud costs can spiral if you don't optimize server usage.</li>
+                            <li><strong>24/7 Responsibility:</strong> Systems need to run all the time; downtime costs money.</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-diagram">
+                        <div class="diagram-title">Deployment Pipeline Flow</div>
+                        <div class="diagram-content">
+                            <div class="diagram-box">
+                                <h5>Code Push</h5>
+                                <p>Git commit</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>CI Tests</h5>
+                                <p>Automated testing</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Build</h5>
+                                <p>Create deployable</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Deploy</h5>
+                                <p>Push to production</p>
+                            </div>
+                            <div class="diagram-arrow">→</div>
+                            <div class="diagram-box">
+                                <h5>Monitor</h5>
+                                <p>Watch for issues</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="takeaway-box">
+                        <h4>💡 Beginner Takeaway</h4>
+                        <p>
+                            Start learning: <strong>Basic DevOps concepts early.</strong> Don't wait until you "need" it. 
+                            Learn Git workflows (branches, pull requests), set up a simple CI/CD pipeline on GitHub Actions, 
+                            deploy a small project to Vercel or Netlify, and understand environment variables.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <strong>Practice:</strong> Deploy personal projects. Try deploying the same app to different platforms. 
+                            Learn Docker basics. Understand how servers work.
+                        </p>
+                    </div>
+
+                    <div class="example-scenario">
+                        <h4>📖 Real Example Scenario</h4>
+                        <div class="scenario-content">
+                            <p><strong>Problem:</strong> You need to update the production website with a critical bug fix, but the site has 10,000 active users right now.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Junior Approach:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "I'll just push the fix directly to production!" (Result: Site goes down for 10 minutes during deployment. Users see errors. Angry customers.)
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Senior Approach:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "I'll use blue-green deployment: (1) Deploy new version to a separate server (green), (2) Test it thoroughly, 
+                                (3) Gradually shift traffic from old (blue) to new (green), (4) Monitor error rates, (5) If issues appear, 
+                                instantly switch back to blue. Zero downtime."
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Result:</strong> Bug fixed, users never noticed a deployment happened.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: CHALLENGING - COLLAPSIBLE -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleSection(this)" tabindex="0" onkeypress="if(event.key==='Enter'||event.key===' '){toggleSection(this);event.preventDefault();}" role="button" aria-expanded="false">
+                <div class="collapsible-header-content">
+                    <span class="section-number">4</span>
+                    <div class="section-title">
+                        <h2>Leading Technical Direction & Mentoring Developers</h2>
+                        <span class="difficulty-badge challenging">🟡 CHALLENGING</span>
+                    </div>
+                </div>
+                <span class="collapse-icon">▼</span>
+            </div>
+            
+            <div class="collapsible-content">
+                <div class="collapsible-inner">
+                    <div class="analogy-box">
+                        <h4>🎓 Simple Analogy: Being a Sports Coach</h4>
+                        <p>
+                            You're no longer just a player—you're the coach. You must teach team members, create plays, 
+                            make strategic decisions, motivate people, and ensure everyone works together effectively. 
+                            Some players need encouragement, others need correction. You must balance being respected with 
+                            being approachable. Your success is measured by how well your team performs, not just your own skills.
+                        </p>
+                    </div>
+
+                    <div class="technical-explanation">
+                        <h4>💻 What This Actually Means</h4>
+                        <p>
+                            This is about <strong>leadership</strong>, not just technical skills:
+                        </p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li><strong>Code Reviews:</strong> Reviewing others' code constructively—finding issues while teaching better approaches.</li>
+                            <li><strong>Setting Standards:</strong> Defining coding conventions, best practices, and team workflows.</li>
+                            <li><strong>Mentoring:</strong> Teaching junior developers, answering questions, explaining complex concepts.</li>
+                            <li><strong>Technical Decisions:</strong> Choosing technologies, libraries, and approaches for the team.</li>
+                            <li><strong>Conflict Resolution:</strong> Handling disagreements about technical approaches diplomatically.</li>
+                            <li><strong>Documentation:</strong> Creating guides, wikis, and resources that help the team.</li>
+                            <li><strong>Architectural Guidance:</strong> Steering the team toward good design patterns and away from bad ones.</li>
+                        </ul>
+                    </div>
+
+                    <div class="why-difficult">
+                        <h4>⚠️ Why This Is CHALLENGING</h4>
+                        <ul>
+                            <li><strong>Soft Skills Required:</strong> Being a good coder doesn't make you a good teacher or leader.</li>
+                            <li><strong>Emotional Intelligence:</strong> You must read people, understand motivations, and adapt communication styles.</li>
+                            <li><strong>Balancing Authority & Approachability:</strong> Too strict = people fear you. Too lenient = standards slip.</li>
+                            <li><strong>Giving Criticism Constructively:</strong> Pointing out mistakes without demotivating people is an art.</li>
+                            <li><strong>Time Management:</strong> Helping others takes time away from your own coding.</li>
+                            <li><strong>Keeping Up-to-Date:</strong> You must stay current so you can guide others effectively.</li>
+                            <li><strong>Responsibility:</strong> Junior developers' mistakes become your problem because you're supposed to guide them.</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-diagram">
+                        <div class="diagram-title">Technical Leadership Responsibilities</div>
+                        <div class="diagram-content">
+                            <div class="diagram-box">
+                                <h5>Review Code</h5>
+                                <p>Quality assurance</p>
+                            </div>
+                            <div class="diagram-box">
+                                <h5>Mentor Team</h5>
+                                <p>Teach & guide</p>
+                            </div>
+                            <div class="diagram-box">
+                                <h5>Set Standards</h5>
+                                <p>Define best practices</p>
+                            </div>
+                            <div class="diagram-box">
+                                <h5>Make Decisions</h5>
+                                <p>Choose tech stack</p>
+                            </div>
+                            <div class="diagram-box">
+                                <h5>Document</h5>
+                                <p>Share knowledge</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="takeaway-box">
+                        <h4>💡 Beginner Takeaway</h4>
+                        <p>
+                            Focus on: <strong>Developing communication skills NOW.</strong> Practice explaining code to non-technical friends. 
+                            Write documentation for your projects. Give helpful code review comments on open-source projects. Learn to give 
+                            feedback that focuses on "why" something is better, not just "what" is wrong.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <strong>Practice:</strong> When someone asks for help, don't just give them the answer—guide them to find it. 
+                            Teach someone else what you just learned. Write blog posts explaining concepts simply.
+                        </p>
+                    </div>
+
+                    <div class="example-scenario">
+                        <h4>📖 Real Example Scenario</h4>
+                        <div class="scenario-content">
+                            <p><strong>Situation:</strong> A junior developer submitted code with hardcoded API keys, no error handling, and poor variable names.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Bad Leadership Response:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "This code is terrible. Rejected. Fix it." (Result: Junior feels demotivated, doesn't learn what to improve.)
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Good Leadership Response:</strong></p>
+                            <p style="padding-left: 20px;">
+                                "Thanks for the submission! I see you're working hard on this. Let me share some improvements: 
+                                (1) API keys should be in environment variables for security—here's how: [link to guide], 
+                                (2) Let's add try-catch blocks to handle errors gracefully—I can show you examples, 
+                                (3) Variable names like 'getUserData' are clearer than 'x'—makes code easier for the team to read. 
+                                Want to pair program on these changes? I'm happy to help."
+                            </p>
+                            
+                            <p style="margin-top: 15px;"><strong>Result:</strong> Junior learns, feels supported, improves faster, and respects your guidance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE PROGRESS CHECKLIST -->
+        <div class="progress-checklist scroll-reveal">
+            <h2>📋 Your Interactive Growth Checklist</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">
+                Track your progress from junior to senior level. Click each skill to mark it as completed!
+            </p>
+
+            <div class="skill-category">
+                <h3>🌱 Junior Level Skills (0-2 Years)</h3>
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Master one programming language</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Become proficient in JavaScript, Python, Java, or another language
+                        </p>
+                        <div class="encouragement-message">
+                            🎉 Great start! Language mastery is the foundation of everything!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Learn Git and version control</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Understand commits, branches, pull requests, and merge conflicts
+                        </p>
+                        <div class="encouragement-message">
+                            🚀 Awesome! Git is essential for every developer!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Build 3-5 complete projects</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Create full applications from start to finish
+                        </p>
+                        <div class="encouragement-message">
+                            💪 Amazing! Building projects is the best way to learn!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Understand data structures and algorithms</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Arrays, objects, loops, sorting, searching basics
+                        </p>
+                        <div class="encouragement-message">
+                            🧠 Excellent! This knowledge will serve you forever!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Learn to debug effectively</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Use console logs, debuggers, and read error messages
+                        </p>
+                        <div class="encouragement-message">
+                            🔍 Brilliant! Debugging is a superpower!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category" style="border-left-color: #ea580c;">
+                <h3>🚀 Mid-Level Skills (2-4 Years)</h3>
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Work with databases (SQL and NoSQL)</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            PostgreSQL, MongoDB, design schemas, write queries
+                        </p>
+                        <div class="encouragement-message">
+                            📊 Outstanding! Data is the heart of applications!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Learn DevOps basics</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Deploy apps, understand CI/CD, Docker, cloud platforms
+                        </p>
+                        <div class="encouragement-message">
+                            ☁️ Fantastic! DevOps skills make you highly valuable!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Understand system design basics</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            APIs, microservices vs monolith, caching, load balancing
+                        </p>
+                        <div class="encouragement-message">
+                            🏗️ Impressive! You're thinking like an architect!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Write tests for your code</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Unit tests, integration tests, test-driven development
+                        </p>
+                        <div class="encouragement-message">
+                            ✅ Superb! Testing is professional-level work!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Start mentoring junior developers</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Answer questions, review code, share knowledge
+                        </p>
+                        <div class="encouragement-message">
+                            🎓 Wonderful! Teaching others makes you better too!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Handle production incidents</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Debug live issues, understand monitoring, fix under pressure
+                        </p>
+                        <div class="encouragement-message">
+                            🚨 Incredible! You can handle real-world pressure!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category" style="border-left-color: #dc2626;">
+                <h3>⭐ Senior Level Skills (4+ Years)</h3>
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Design scalable system architectures</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Plan systems that handle millions of users
+                        </p>
+                        <div class="encouragement-message">
+                            🏆 Elite! You're thinking at enterprise scale!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Make technology decisions for teams</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Choose frameworks, databases, cloud providers strategically
+                        </p>
+                        <div class="encouragement-message">
+                            🎯 Masterful! Your decisions impact the whole organization!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Evaluate risks and operational practicality</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Predict problems, plan for failure, optimize performance
+                        </p>
+                        <div class="encouragement-message">
+                            🛡️ Phenomenal! You prevent disasters before they happen!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Lead technical initiatives</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Drive major projects, coordinate teams, deliver results
+                        </p>
+                        <div class="encouragement-message">
+                            🌟 Outstanding! You're a technical leader!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Mentor and grow other developers</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Raise team capabilities, conduct code reviews, set standards
+                        </p>
+                        <div class="encouragement-message">
+                            👥 Extraordinary! Your impact multiplies through others!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheckbox(this)">
+                    <div class="checkbox"></div>
+                    <div class="checklist-text">
+                        <strong>Balance technical trade-offs strategically</strong>
+                        <p style="font-size: 0.9em; color: var(--text-secondary); margin-top: 5px;">
+                            Speed vs quality, cost vs performance, security vs usability
+                        </p>
+                        <div class="encouragement-message">
+                            🧭 Legendary! You have senior-level wisdom!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-stats">
+                <h4>📊 Your Progress</h4>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;">0%</div>
+                </div>
+                <p id="progressText" style="margin-top: 15px; font-size: 1.1em;">
+                    You've completed 0 out of 17 skills. Keep going!
+                </p>
+            </div>
+        </div>
+
+        <!-- COMPARISON TABLE -->
+        <div class="section-card scroll-reveal">
+            <h2 style="font-family: 'Crimson Pro', serif; font-size: 2.2em; margin-bottom: 30px; text-align: center;">
+                🎯 Junior vs Senior Developer Mindset
+            </h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Junior Developer (0-2 years)</th>
+                        <th>Senior Developer (5+ years)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Thinking Timeframe</strong></td>
+                        <td>Today, this week</td>
+                        <td>Months, years, long-term impact</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Primary Question</strong></td>
+                        <td>"How do I make this work?"</td>
+                        <td>"What's the best way to solve this considering all factors?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Focus</strong></td>
+                        <td>Writing code that works</td>
+                        <td>Designing systems that scale, are maintainable, and solve business problems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Problem Approach</strong></td>
+                        <td>Jump straight into coding</td>
+                        <td>Plan, design, consider alternatives, then code</td>
+                    </tr>
+                    <tr>
+                        <td><strong>When Stuck</strong></td>
+                        <td>"I don't know what to do"</td>
+                        <td>"Let me research, test approaches, and ask the right questions"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Code Quality</strong></td>
+                        <td>"It works, ship it!"</td>
+                        <td>"Is it maintainable? Testable? Performant? Secure?"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mistakes</strong></td>
+                        <td>Afraid to break things</td>
+                        <td>Understand risks, have rollback plans</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Learning</strong></td>
+                        <td>Learn tools and syntax</td>
+                        <td>Learn concepts, patterns, and principles</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Responsibility</strong></td>
+                        <td>Complete assigned tasks</td>
+                        <td>Own entire features, guide team, think about business impact</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Communication</strong></td>
+                        <td>Ask for help frequently</td>
+                        <td>Provide help, explain complex concepts clearly</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ROADMAP -->
+        <div class="roadmap scroll-reveal">
+            <h2>🗺️ Your Roadmap: From Beginner to Senior Developer</h2>
+            <div class="roadmap-steps">
+                <div class="roadmap-step">
+                    <h4>Year 0-1: Foundation Building</h4>
+                    <p>
+                        <strong>Focus:</strong> Master one programming language, learn Git, build small projects, 
+                        understand basic data structures and algorithms, learn to read documentation, practice problem-solving daily.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Get your first developer job or complete significant personal projects.
+                    </p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h4>Year 1-2: Professional Experience</h4>
+                    <p>
+                        <strong>Focus:</strong> Work on real projects with teams, learn code review processes, 
+                        understand CI/CD basics, deploy applications, start learning system design concepts, 
+                        read others' code extensively.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Contribute independently to team projects, need less supervision.
+                    </p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h4>Year 2-3: Depth & Breadth</h4>
+                    <p>
+                        <strong>Focus:</strong> Learn databases deeply, understand performance optimization, 
+                        study architectural patterns (microservices, event-driven, etc.), learn DevOps basics, 
+                        start mentoring newer developers, lead small features.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Become go-to person for specific areas, lead feature development.
+                    </p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h4>Year 3-4: Leadership Emergence</h4>
+                    <p>
+                        <strong>Focus:</strong> Make architectural decisions, review code extensively, 
+                        understand business context behind technical decisions, manage technical debt, 
+                        improve team processes, handle production incidents.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Trusted to make important technical decisions, influence team direction.
+                    </p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h4>Year 4-5+: Senior Level</h4>
+                    <p>
+                        <strong>Focus:</strong> Design entire systems, evaluate risks and operational practicality, 
+                        manage complex deployments, mentor multiple developers, set technical direction, 
+                        think about long-term scalability and business impact.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Lead major initiatives, trusted with most critical technical decisions.
+                    </p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h4>Beyond: Continuous Growth</h4>
+                    <p>
+                        <strong>Focus:</strong> Stay current with technology trends, specialize in specific domains 
+                        (AI/ML, distributed systems, security), consider paths like Staff Engineer, 
+                        Engineering Manager, or Technical Architect. Never stop learning.
+                    </p>
+                    <p style="margin-top: 10px; color: var(--primary-accent); font-weight: 600;">
+                        Goal: Shape engineering culture, influence company-wide technical strategy.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL TAKEAWAYS -->
+        <div class="section-card scroll-reveal">
+            <h2 style="font-family: 'Crimson Pro', serif; font-size: 2.2em; margin-bottom: 20px;">
+                🎓 Key Takeaways for Beginners
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%); color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">1️⃣ It Takes Time</h3>
+                    <p>Senior developers have 5-10+ years of experience. Don't expect to master everything in 6 months. Be patient with yourself.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #db2777 0%, #dc2626 100%); color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">2️⃣ Learn Concepts, Not Just Code</h3>
+                    <p>Understanding WHY is more important than memorizing HOW. Focus on principles, patterns, and problem-solving approaches.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">3️⃣ Practice System Thinking Early</h3>
+                    <p>Even as a beginner, start thinking about scalability, security, and maintainability. Ask "what if?" questions constantly.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">4️⃣ Soft Skills Matter</h3>
+                    <p>Communication, mentoring, and leadership skills are just as important as technical skills at senior levels.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #0891b2 0%, #164e63 100%); color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">5️⃣ Build Real Projects</h3>
+                    <p>Theory is important, but you learn most by building, deploying, breaking, and fixing real applications.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%); color: #1e293b; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <h3 style="font-size: 1.3em; margin-bottom: 15px;">6️⃣ Every Senior Was Once a Beginner</h3>
+                    <p>Everyone starts confused. The difference is that senior developers kept learning, practicing, and pushing through challenges.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+                <h3 style="font-size: 1.8em; color: #1a1a2e; margin-bottom: 15px;">💪 You Can Do This!</h3>
+                <p style="font-size: 1.1em; color: #1a1a2e; line-height: 1.8;">
+                    The path from beginner to senior developer is challenging but absolutely achievable. Focus on continuous learning, 
+                    build consistently, ask questions, seek mentorship, and most importantly—don't give up. 
+                    Every expert was once a beginner who refused to quit. Your journey starts today.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Knowledge Quiz Section -->
+        <div class="quiz-section scroll-reveal">
+            <h2>🧠 Test Your Knowledge</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px;">
+                Challenge yourself with these questions about senior developer responsibilities!
+            </p>
+            
+            <div class="quiz-question" data-question="1">
+                <h3>Question 1: What is the PRIMARY responsibility of a senior software architect?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">A) Writing as much code as possible</div>
+                    <div class="quiz-option" data-correct="true">B) Designing scalable, maintainable systems that balance trade-offs</div>
+                    <div class="quiz-option" data-correct="false">C) Only reviewing junior developers' code</div>
+                    <div class="quiz-option" data-correct="false">D) Managing project timelines</div>
+                </div>
+                <div class="quiz-feedback"></div>
+                <div class="dev-note">
+                    <strong>💡 Dev Note:</strong> System architecture is about long-term thinking and balancing multiple competing concerns: performance, cost, security, scalability, and maintainability.
+                </div>
+            </div>
+            
+            <div class="quiz-question" data-question="2">
+                <h3>Question 2: Why is evaluating system risks so challenging?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">A) It requires no technical knowledge</div>
+                    <div class="quiz-option" data-correct="true">B) You must predict problems before they happen and think like both a developer and DevOps engineer</div>
+                    <div class="quiz-option" data-correct="false">C) It only involves reading documentation</div>
+                    <div class="quiz-option" data-correct="false">D) It's only about finding bugs in code</div>
+                </div>
+                <div class="quiz-feedback"></div>
+                <div class="dev-note">
+                    <strong>💡 Dev Note:</strong> Risk evaluation requires dual expertise: understanding both software development and operational infrastructure.
+                </div>
+            </div>
+            
+            <div class="quiz-question" data-question="3">
+                <h3>Question 3: What is a blue-green deployment strategy?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">A) Using two different color schemes in your UI</div>
+                    <div class="quiz-option" data-correct="true">B) Running two identical production environments and switching traffic between them for zero-downtime deployments</div>
+                    <div class="quiz-option" data-correct="false">C) Testing on two different servers randomly</div>
+                    <div class="quiz-option" data-correct="false">D) A type of database backup strategy</div>
+                </div>
+                <div class="quiz-feedback"></div>
+                <div class="dev-note">
+                    <strong>💡 Dev Note:</strong> Blue-green deployments allow instant rollback if issues occur, minimizing risk during updates.
+                </div>
+            </div>
+            
+            <div class="quiz-question" data-question="4">
+                <h3>Question 4: What's the key difference between junior and senior developers?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">A) Seniors write more lines of code per day</div>
+                    <div class="quiz-option" data-correct="false">B) Seniors only work on frontend or backend</div>
+                    <div class="quiz-option" data-correct="true">C) Seniors think long-term, consider business impact, and mentor others</div>
+                    <div class="quiz-option" data-correct="false">D) Seniors never ask for help</div>
+                </div>
+                <div class="quiz-feedback"></div>
+                <div class="dev-note">
+                    <strong>💡 Dev Note:</strong> Seniority is about perspective, decision-making quality, and ability to multiply impact through others.
+                </div>
+            </div>
+            
+            <div class="quiz-question" data-question="5">
+                <h3>Question 5: What should you do when mentoring a junior developer who made mistakes?</h3>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">A) Reject their code without explanation</div>
+                    <div class="quiz-option" data-correct="true">B) Provide constructive feedback, explain why, and offer to help them improve</div>
+                    <div class="quiz-option" data-correct="false">C) Fix all their code silently</div>
+                    <div class="quiz-option" data-correct="false">D) Assign them to non-coding tasks</div>
+                </div>
+                <div class="quiz-feedback"></div>
+                <div class="dev-note">
+                    <strong>💡 Dev Note:</strong> Good mentorship builds confidence and competence. Bad mentorship creates fear and dependency.
+                </div>
+            </div>
+            
+            <div class="quiz-score" id="quizScore"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>🚀 Keep Learning, Keep Building, Keep Growing 🚀</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                This guide is your starting point. The journey to becoming a senior developer is unique for everyone. 
+                Embrace the challenges, celebrate small wins, and never stop improving.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle collapsible sections
+        function toggleSection(header) {
+            const section = header.parentElement;
+            const isActive = section.classList.contains('active');
+            section.classList.toggle('active');
+            header.setAttribute('aria-expanded', !isActive);
+        }
+
+        // Toggle checklist items
+        function toggleCheckbox(item) {
+            item.classList.toggle('completed');
+            updateProgress();
+        }
+
+        // Update progress bar and stats
+        function updateProgress() {
+            const totalItems = document.querySelectorAll('.checklist-item').length;
+            const completedItems = document.querySelectorAll('.checklist-item.completed').length;
+            const percentage = Math.round((completedItems / totalItems) * 100);
+            
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            let message = '';
+            if (percentage === 0) {
+                message = "You've completed 0 out of " + totalItems + " skills. Start your journey today! 🌱";
+            } else if (percentage < 30) {
+                message = "You've completed " + completedItems + " out of " + totalItems + " skills. Great start! Keep building! 🚀";
+            } else if (percentage < 60) {
+                message = "You've completed " + completedItems + " out of " + totalItems + " skills. You're making solid progress! 💪";
+            } else if (percentage < 90) {
+                message = "You've completed " + completedItems + " out of " + totalItems + " skills. You're well on your way! 🌟";
+            } else if (percentage < 100) {
+                message = "You've completed " + completedItems + " out of " + totalItems + " skills. Almost there! 🎯";
+            } else {
+                message = "🏆 Congratulations! You've completed all " + totalItems + " skills! You're ready for senior-level work!";
+            }
+            
+            progressText.textContent = message;
+        }
+
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            initializeEnhancements();
+        });
+        
+        // ============================================
+        // NEW ENHANCEMENT FEATURES
+        // ============================================
+        
+        function initializeEnhancements() {
+            // Initialize Dark Mode
+            initDarkMode();
+            
+            // Initialize Expand/Collapse All
+            initExpandCollapse();
+            
+            // Initialize Print Mode
+            initPrintMode();
+            
+            // Initialize Developer Mode
+            initDeveloperMode();
+            
+            // Initialize Quiz
+            initQuiz();
+            
+            // Initialize Scroll Reveal
+            initScrollReveal();
+            
+            // Update Global Progress Bar
+            updateGlobalProgress();
+        }
+        
+        // ============================================
+        // DARK MODE TOGGLE
+        // ============================================
+        function initDarkMode() {
+            const darkModeBtn = document.getElementById('darkModeBtn');
+            const body = document.body;
+            
+            // Check localStorage for saved preference
+            const savedMode = localStorage.getItem('darkMode');
+            if (savedMode === 'enabled') {
+                body.classList.add('dark-mode');
+                darkModeBtn.textContent = '☀️ Light Mode';
+            }
+            
+            darkModeBtn.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                
+                if (body.classList.contains('dark-mode')) {
+                    darkModeBtn.textContent = '☀️ Light Mode';
+                    localStorage.setItem('darkMode', 'enabled');
+                } else {
+                    darkModeBtn.textContent = '🌙 Dark Mode';
+                    localStorage.setItem('darkMode', 'disabled');
+                }
+            });
+        }
+        
+        // ============================================
+        // EXPAND/COLLAPSE ALL SECTIONS
+        // ============================================
+        function initExpandCollapse() {
+            const expandBtn = document.getElementById('expandAllBtn');
+            let allExpanded = false;
+            
+            expandBtn.addEventListener('click', function() {
+                const sections = document.querySelectorAll('.collapsible-section');
+                
+                sections.forEach(section => {
+                    const header = section.querySelector('.collapsible-header');
+                    const isActive = section.classList.contains('active');
+                    
+                    if (allExpanded) {
+                        // Collapse all
+                        if (isActive) {
+                            section.classList.remove('active');
+                            header.setAttribute('aria-expanded', 'false');
+                        }
+                    } else {
+                        // Expand all
+                        if (!isActive) {
+                            section.classList.add('active');
+                            header.setAttribute('aria-expanded', 'true');
+                        }
+                    }
+                });
+                
+                allExpanded = !allExpanded;
+                expandBtn.textContent = allExpanded ? '📕 Collapse All' : '📖 Expand All';
+            });
+        }
+        
+        // ============================================
+        // PRINT MODE
+        // ============================================
+        function initPrintMode() {
+            const printBtn = document.getElementById('printBtn');
+            
+            printBtn.addEventListener('click', function() {
+                // Expand all sections before printing
+                const sections = document.querySelectorAll('.collapsible-section');
+                sections.forEach(section => {
+                    section.classList.add('active');
+                });
+                
+                // Trigger print dialog
+                setTimeout(() => {
+                    window.print();
+                }, 300);
+            });
+        }
+        
+        // ============================================
+        // DEVELOPER MODE
+        // ============================================
+        function initDeveloperMode() {
+            const devModeBtn = document.getElementById('devModeBtn');
+            const body = document.body;
+            
+            // Check localStorage for saved preference
+            const savedDevMode = localStorage.getItem('developerMode');
+            if (savedDevMode === 'enabled') {
+                body.classList.add('developer-mode');
+                devModeBtn.textContent = '👤 User Mode';
+            }
+            
+            devModeBtn.addEventListener('click', function() {
+                body.classList.toggle('developer-mode');
+                
+                if (body.classList.contains('developer-mode')) {
+                    devModeBtn.textContent = '👤 User Mode';
+                    localStorage.setItem('developerMode', 'enabled');
+                } else {
+                    devModeBtn.textContent = '💻 Dev Mode';
+                    localStorage.setItem('developerMode', 'disabled');
+                }
+            });
+        }
+        
+        // ============================================
+        // QUIZ FUNCTIONALITY
+        // ============================================
+        function initQuiz() {
+            const quizQuestions = document.querySelectorAll('.quiz-question');
+            let totalQuestions = quizQuestions.length;
+            let correctAnswers = 0;
+            let answeredQuestions = 0;
+            
+            quizQuestions.forEach(question => {
+                const options = question.querySelectorAll('.quiz-option');
+                const feedback = question.querySelector('.quiz-feedback');
+                
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Prevent re-answering
+                        if (option.classList.contains('disabled')) return;
+                        
+                        const isCorrect = option.getAttribute('data-correct') === 'true';
+                        
+                        // Disable all options in this question
+                        options.forEach(opt => opt.classList.add('disabled'));
+                        
+                        // Mark the selected answer
+                        if (isCorrect) {
+                            option.classList.add('correct');
+                            feedback.classList.add('correct', 'show');
+                            feedback.textContent = '✅ Correct! Great job!';
+                            correctAnswers++;
+                        } else {
+                            option.classList.add('incorrect');
+                            feedback.classList.add('incorrect', 'show');
+                            feedback.textContent = '❌ Not quite. Try reviewing the material!';
+                            
+                            // Show the correct answer
+                            options.forEach(opt => {
+                                if (opt.getAttribute('data-correct') === 'true') {
+                                    opt.classList.add('correct');
+                                }
+                            });
+                        }
+                        
+                        answeredQuestions++;
+                        
+                        // Show score when all questions are answered
+                        if (answeredQuestions === totalQuestions) {
+                            showQuizScore(correctAnswers, totalQuestions);
+                        }
+                    });
+                });
+            });
+        }
+        
+        function showQuizScore(correct, total) {
+            const scoreDiv = document.getElementById('quizScore');
+            const percentage = Math.round((correct / total) * 100);
+            
+            let message = '';
+            let emoji = '';
+            
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = 'Perfect Score!';
+            } else if (percentage >= 80) {
+                emoji = '🌟';
+                message = 'Excellent Work!';
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                message = 'Good Job!';
+            } else {
+                emoji = '📚';
+                message = 'Keep Learning!';
+            }
+            
+            scoreDiv.innerHTML = `
+                <div style="font-size: 3em; margin-bottom: 15px;">${emoji}</div>
+                <div style="font-size: 1.5em; font-weight: bold; margin-bottom: 10px;">${message}</div>
+                <div>You scored ${correct} out of ${total} (${percentage}%)</div>
+            `;
+            scoreDiv.classList.add('show');
+            
+            // Scroll to score
+            scoreDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // ============================================
+        // SCROLL REVEAL ANIMATIONS
+        // ============================================
+        function initScrollReveal() {
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+        
+        // ============================================
+        // GLOBAL PROGRESS BAR
+        // ============================================
+        function updateGlobalProgress() {
+            const totalItems = document.querySelectorAll('.checklist-item').length;
+            const completedItems = document.querySelectorAll('.checklist-item.completed').length;
+            const percentage = (completedItems / totalItems) * 100;
+            
+            const progressFill = document.getElementById('globalProgressFill');
+            progressFill.style.width = percentage + '%';
+        }
+        
+        // Modify existing toggleCheckbox to update global progress
+        const originalToggleCheckbox = window.toggleCheckbox;
+        window.toggleCheckbox = function(item) {
+            originalToggleCheckbox(item);
+            updateGlobalProgress();
+        };
+    </script>
+</body>
+</html>
